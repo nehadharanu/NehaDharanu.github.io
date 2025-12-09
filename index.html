@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Neha Dharanu</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <style>
+      :root {
+        --bg: #0f172a;
+        --bg-light: #020617;
+        --card-bg: #020617;
+        --accent: #6366f1;
+        --accent-soft: rgba(99, 102, 241, 0.15);
+        --accent-2: #22c55e;
+        --text-main: #e5e7eb;
+        --text-muted: #9ca3af;
+        --border-subtle: rgba(148, 163, 184, 0.35);
+        --radius-xl: 18px;
+        --shadow-soft: 0 20px 35px rgba(15, 23, 42, 0.9);
+        --shadow-hover: 0 25px 45px rgba(15, 23, 42, 1);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        background: radial-gradient(
+          circle at top,
+          #1e293b 0,
+          #020617 45%,
+          #020617 100%
+        );
+        color: var(--text-main);
+        min-height: 100vh;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .page {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 24px 16px 40px;
+      }
+
+      /* Top nav */
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 24px;
+      }
+
+      .nav-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #f97316, #ec4899);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #0b1120;
+        font-weight: 700;
+        font-size: 18px;
+      }
+
+      .logo-name {
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        font-size: 15px;
+      }
+
+      .tag-pill {
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.35);
+        padding: 4px 10px;
+        font-size: 11px;
+        color: var(--text-muted);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background-color: rgba(15, 23, 42, 0.8);
+      }
+
+      .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: #22c55e;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 16px;
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+
+      .nav-links a {
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        transition: all 0.18s ease;
+      }
+
+      .nav-links a:hover {
+        border-color: rgba(148, 163, 184, 0.6);
+        color: #e5e7eb;
+        background-color: rgba(15, 23, 42, 0.9);
+      }
+
+      /* Header hero */
+      header {
+        background: radial-gradient(
+            circle at top left,
+            rgba(96, 165, 250, 0.15),
+            transparent 55%
+          ),
+          radial-gradient(
+            circle at top right,
+            rgba(244, 114, 182, 0.16),
+            transparent 55%
+          );
+        border-radius: 26px;
+        padding: 28px 24px 24px;
+        border: 1px solid rgba(148, 163, 184, 0.45);
+        box-shadow: var(--shadow-soft);
+        margin-bottom: 26px;
+        display: grid;
+        grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.6fr);
+        gap: 28px;
+      }
+
+      @media (max-width: 800px) {
+        header {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      .hero-title {
+        font-size: 28px;
+        line-height: 1.2;
+        margin-bottom: 8px;
+      }
+
+      .hero-sub {
+        font-size: 14px;
+        color: var(--text-muted);
+        margin-bottom: 16px;
+      }
+
+      .hero-highlight {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 10px;
+        background-color: rgba(22, 163, 74, 0.16);
+        border-radius: 999px;
+        font-size: 12px;
+        margin-bottom: 18px;
+        border: 1px solid rgba(34, 197, 94, 0.55);
+      }
+
+      .hero-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+
+      .btn-primary {
+        border-radius: 999px;
+        border: none;
+        padding: 9px 16px;
+        background: linear-gradient(135deg, #6366f1, #22c55e);
+        color: white;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 15px 30px rgba(79, 70, 229, 0.6);
+        transition: transform 0.16s ease, box-shadow 0.16s ease,
+          filter 0.16s ease;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 18px 40px rgba(79, 70, 229, 0.7);
+        filter: brightness(1.06);
+      }
+
+      .btn-ghost {
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.7);
+        padding: 9px 14px;
+        background: rgba(15, 23, 42, 0.8);
+        color: var(--text-main);
+        font-size: 13px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.16s ease;
+      }
+
+      .btn-ghost:hover {
+        border-color: #e5e7eb;
+        background: rgba(15, 23, 42, 0.95);
+      }
+
+      .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 8px;
+        font-size: 11px;
+        color: var(--text-muted);
+      }
+
+      .hero-right {
+        border-radius: 20px;
+        padding: 16px 16px 14px;
+        background: rgba(15, 23, 42, 0.92);
+        border: 1px solid rgba(148, 163, 184, 0.55);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .hero-right-title {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--text-muted);
+      }
+
+      .hero-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 11px;
+      }
+
+      .chip {
+        padding: 5px 10px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.95);
+        border: 1px solid rgba(148, 163, 184, 0.6);
+        color: var(--text-muted);
+      }
+
+      .chip.accent {
+        border-color: rgba(129, 140, 248, 0.9);
+        background: rgba(55, 65, 81, 0.7);
+        color: #e5e7eb;
+      }
+
+      /* Sections */
+      section {
+        margin-bottom: 26px;
+      }
+
+      .section-header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-bottom: 14px;
+        gap: 10px;
+      }
+
+      .section-title {
+        font-size: 18px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .section-accent-bar {
+        width: 32px;
+        height: 3px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #6366f1, #22c55e);
+      }
+
+      .section-subtitle {
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      /* Project grid */
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      @media (max-width: 900px) {
+        .projects-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      .project-card {
+        background: radial-gradient(
+            circle at top left,
+            rgba(99, 102, 241, 0.15),
+            transparent 55%
+          ),
+          var(--card-bg);
+        border-radius: var(--radius-xl);
+        border: 1px solid var(--border-subtle);
+        padding: 16px 16px 14px;
+        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.9);
+        transition: transform 0.16s ease, box-shadow 0.16s ease,
+          border-color 0.16s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .project-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at top right,
+          rgba(52, 211, 153, 0.16),
+          transparent 55%
+        );
+        opacity: 0;
+        transition: opacity 0.16s ease;
+        pointer-events: none;
+      }
+
+      .project-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-hover);
+        border-color: rgba(129, 140, 248, 0.9);
+      }
+
+      .project-card:hover::before {
+        opacity: 1;
+      }
+
+      .project-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 6px;
+      }
+
+      .project-title {
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .project-tag {
+        font-size: 10px;
+        padding: 4px 8px;
+        border-radius: 999px;
+        background-color: rgba(15, 23, 42, 0.8);
+        border: 1px solid rgba(148, 163, 184, 0.75);
+        color: var(--text-muted);
+        white-space: nowrap;
+      }
+
+      .project-body {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-bottom: 8px;
+        line-height: 1.5;
+      }
+
+      .project-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        font-size: 10px;
+      }
+
+      .badge {
+        padding: 4px 7px;
+        border-radius: 999px;
+        background-color: rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(148, 163, 184, 0.6);
+      }
+
+      .badge.accent {
+        background-color: var(--accent-soft);
+        border-color: rgba(129, 140, 248, 0.95);
+        color: #c7d2fe;
+      }
+
+      /* Skills section */
+      .skills-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 11px;
+      }
+
+      .skill-pill {
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(148, 163, 184, 0.7);
+        color: var(--text-muted);
+      }
+
+      .skill-pill span {
+        color: #e5e7eb;
+        font-weight: 500;
+        margin-right: 4px;
+      }
+
+      /* Contact card */
+      .contact-card {
+        border-radius: var(--radius-xl);
+        border: 1px solid var(--border-subtle);
+        padding: 18px 16px;
+        background: rgba(15, 23, 42, 0.9);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 12px;
+      }
+
+      .contact-left p {
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+
+      .contact-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .link-chip {
+        border-radius: 999px;
+        padding: 7px 11px;
+        border: 1px solid rgba(148, 163, 184, 0.8);
+        background: rgba(15, 23, 42, 0.9);
+        font-size: 12px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--text-main);
+        transition: all 0.16s ease;
+      }
+
+      .link-chip:hover {
+        border-color: #e5e7eb;
+        background: rgba(15, 23, 42, 1);
+      }
+
+      footer {
+        margin-top: 22px;
+        font-size: 11px;
+        color: var(--text-muted);
+        text-align: center;
+        padding-bottom: 10px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="page">
+      <!-- Nav -->
+      <nav class="nav">
+        <div class="nav-left">
+          <div class="avatar">ND</div>
+          <div>
+            <div class="logo-name">Neha Dharanu</div>
+            <div class="tag-pill">
+              <span class="dot"></span>
+              <span>Backend and AI Engineer</span>
+            </div>
+          </div>
+        </div>
+        <div class="nav-links">
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+
+      <!-- Hero -->
+      <header>
+        <div>
+          <div class="hero-title">
+            Building reliable, cloud-ready systems with a focus on scalability,
+            performance, and clean architecture.
+          </div>
+          <p class="hero-sub">
+            Software engineer with experience in Java, Spring Boot, Python,
+            React, Kafka, and AWS. I enjoy turning requirements into clean REST
+            APIs and full stack applications that run in production.
+          </p>
+
+          <div class="hero-highlight">
+            <span
+              >Currently focused on: Building scalable systems, cloud-native
+              backends, and thoughtful applied AI.</span
+            >
+          </div>
+
+          <div class="hero-buttons">
+            <button
+              class="btn-primary"
+              onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})"
+            >
+              View selected work
+            </button>
+            <button
+              class="btn-ghost"
+              onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})"
+            >
+              Open to co-ops and internships
+            </button>
+          </div>
+
+          <div class="hero-meta">
+            <span>Based in Boston MA</span>
+            <span
+              >Master of Science in Information Systems at Northeastern
+              University</span
+            >
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="hero-right-title">Recent focus areas</div>
+          <div class="hero-chips">
+            <div class="chip accent">Spring Boot microservices</div>
+            <div class="chip">REST APIs and backend design</div>
+            <div class="chip">React and frontend integration</div>
+            <div class="chip">AWS (Lambda, S3, EC2, RDS)</div>
+            <div class="chip">Applied AI in real projects</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Projects -->
+      <section id="projects">
+        <div class="section-header">
+          <div class="section-title">
+            <div class="section-accent-bar"></div>
+            <span>Selected Projects</span>
+          </div>
+          <div class="section-subtitle">
+            A few things that represent how I think and build.
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <article class="project-card">
+            <div class="project-header">
+              <div class="project-title">Budget Buddy</div>
+              <div class="project-tag">MERN FinTech</div>
+            </div>
+            <p class="project-body">
+              Expense management and bill splitting platform similar to
+              Splitwise with JWT auth, OCR powered receipt scanning, and
+              analytics dashboard for balances and spending trends.
+            </p>
+            <div class="project-meta">
+              <span class="badge accent">React</span>
+              <span class="badge">Node and Express</span>
+              <span class="badge">MongoDB</span>
+              <span class="badge">OpenAI and Tesseract</span>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card">
+            <div class="project-header">
+              <div class="project-title">UniEvent Hub</div>
+              <div class="project-tag">Desktop and DB</div>
+            </div>
+            <p class="project-body">
+              University event management system with Admin, Organizer, and
+              Student roles, conflict aware room booking, CRUD flows, and event
+              analytics using JavaFX and MySQL.
+            </p>
+            <div class="project-meta">
+              <span class="badge accent">Java and JavaFX</span>
+              <span class="badge">MySQL</span>
+              <span class="badge">DAO patterns</span>
+              <span class="badge">OOP and design</span>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card">
+            <div class="project-header">
+              <div class="project-title">Real Estate Agent Platform</div>
+              <div class="project-tag">Desktop App</div>
+            </div>
+            <p class="project-body">
+              Java-based rental real estate management system with Swing UI
+              combining property listings, tenant–agent appointments, builder
+              approvals, home essentials marketplace, and emergency services.
+              Includes digital lease signing, multi-role workflows (Tenant,
+              Agent, Builder, System Manager), and full database integration for
+              secure and efficient data handling.
+            </p>
+            <div class="project-meta">
+              <span class="badge accent">React or HTML CSS</span>
+              <span class="badge">Responsive grid</span>
+              <span class="badge">Form handling</span>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="project-card">
+            <div class="project-header">
+              <div class="project-title">Real Time Data Pipeline</div>
+              <div class="project-tag">Streaming</div>
+            </div>
+            <p class="project-body">
+              Kafka based event driven pipeline with producers and consumers
+              across multiple topics, persisted to PostgreSQL for downstream
+              analytics and dashboards.
+            </p>
+            <div class="project-meta">
+              <span class="badge accent">Kafka</span>
+              <span class="badge">Python</span>
+              <span class="badge">PostgreSQL</span>
+              <span class="badge">Event driven design</span>
+            </div>
+          </article>
+
+          <!-- Project 5 -->
+          <article class="project-card">
+            <div class="project-header">
+              <div class="project-title">Space Invaders Deep Q Learning</div>
+              <div class="project-tag">Reinforcement Learning</div>
+            </div>
+            <p class="project-body">
+              Deep Q Network agent for Atari Space Invaders using CNNs, replay
+              buffer, target network sync, and epsilon scheduling. Improved
+              average score from random play to more than 200 and further to 455
+              with tuned hyperparameters.
+            </p>
+            <div class="project-meta">
+              <span class="badge accent">PyTorch or TensorFlow</span>
+              <span class="badge">RL and DQN</span>
+              <span class="badge">OpenAI Gym</span>
+              <span class="badge">Experiment tracking</span>
+            </div>
+          </article>
+
+          <!-- Project 6 -->
+          <article class="project-card">
+            <div class="project-header">
+              <div class="project-title">CrewAI Blog Generation System</div>
+              <div class="project-tag">Multi Agent</div>
+            </div>
+            <p class="project-body">
+              Three agent CrewAI system with Researcher, Writer, and Editor plus
+              a custom readability tool. Iterative optimization improved Flesch
+              scores by more than 100 percent and pushed half of outputs into
+              the easy to read range.
+            </p>
+            <div class="project-meta">
+              <span class="badge accent">Python</span>
+              <span class="badge">CrewAI</span>
+              <span class="badge">Custom tools</span>
+              <span class="badge">Evaluation loop</span>
+            </div>
+          </article>
+
+          <!-- Project 7 -->
+          <article class="project-card">
+            <div class="project-header">
+              <div class="project-title">Clinical LLM Fine Tuning</div>
+              <div class="project-tag">LLM and LoRA</div>
+            </div>
+            <p class="project-body">
+              Fine tuned TinyLlama 1.1B on clinical notes using 4 bit
+              quantization and LoRA with only about 1.1 million trainable
+              parameters. Achieved validation perplexity around 6 with efficient
+              training on limited hardware.
+            </p>
+            <div class="project-meta">
+              <span class="badge accent">LoRA</span>
+              <span class="badge">Quantization</span>
+              <span class="badge">Hugging Face</span>
+              <span class="badge">Clinical NLP</span>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="experience">
+        <div class="section-header">
+          <div class="section-title">
+            <div class="section-accent-bar"></div>
+            <span>Experience</span>
+          </div>
+          <div class="section-subtitle">
+            Where I have applied this stack in real teams.
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-header">
+              <div class="project-title">
+                Software Developer · Mercedes-Benz
+              </div>
+              <div class="project-tag">Oct 2021 – Aug 2024</div>
+            </div>
+            <p class="project-body">
+              Built and maintained Spring Boot and FastAPI microservices on
+              PostgreSQL and DB2, improved REST API performance, and led DB2 →
+              PostgreSQL migration work while shipping features through Jenkins
+              CI/CD and cloud monitoring.
+            </p>
+            <div class="project-meta">
+              <span class="badge accent">Spring Boot</span>
+              <span class="badge">FastAPI</span>
+              <span class="badge">PostgreSQL and DB2</span>
+              <span class="badge">Jenkins and CI/CD</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-header">
+              <div class="project-title">
+                Teaching Assistant · Northeastern University
+              </div>
+              <div class="project-tag">Aug 2025 – Present</div>
+            </div>
+            <p class="project-body">
+              Mentor graduate students in Java, OOP, and JavaFX, review
+              assignments, and help them design GUI applications using solid
+              design patterns and Git workflows.
+            </p>
+            <div class="project-meta">
+              <span class="badge accent">Java and OOP</span>
+              <span class="badge">JavaFX</span>
+              <span class="badge">Teaching and mentoring</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section id="skills">
+        <div class="section-header">
+          <div class="section-title">
+            <div class="section-accent-bar"></div>
+            <span>Skills</span>
+          </div>
+          <div class="section-subtitle">
+            Tech I am comfortable using in real projects.
+          </div>
+        </div>
+
+        <div class="skills-wrap">
+          <div class="skill-pill">
+            <span>Languages</span> Java, Python, JavaScript, SQL
+          </div>
+          <div class="skill-pill">
+            <span>Backend</span> Spring Boot, FastAPI, Node and Express
+          </div>
+          <div class="skill-pill">
+            <span>Frontend</span> React, basic HTML and CSS
+          </div>
+          <div class="skill-pill">
+            <span>Data and infra</span> PostgreSQL, MongoDB, Kafka, Docker
+          </div>
+          <div class="skill-pill">
+            <span>Cloud</span> AWS Lambda, S3, EC2, RDS
+          </div>
+          <div class="skill-pill">
+            <span>Applied AI</span> OCR, basic RL, and LLM integration inside
+            projects
+          </div>
+
+          <div class="skill-pill">
+            <span>Dev practices</span> Git, GitHub Actions, CI and CD, testing
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact">
+        <div class="section-header">
+          <div class="section-title">
+            <div class="section-accent-bar"></div>
+            <span>Contact</span>
+          </div>
+          <div class="section-subtitle">
+            Quick ways to reach out or check my work.
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-left">
+            <div><strong>Let us build something together.</strong></div>
+            <p>Open to software engineering, backend, and AI focused roles.</p>
+          </div>
+          <div class="contact-links">
+            <a class="link-chip" href="mailto:nehadharanu@gmail.com">
+              Email • nehadharanu@gmail.com
+            </a>
+            <a
+              class="link-chip"
+              href="https://www.linkedin.com/in/nehadharanu/"
+              target="_blank"
+            >
+              LinkedIn profile
+            </a>
+            <a
+              class="link-chip"
+              href="https://github.com/nehadharanu/"
+              target="_blank"
+            >
+              GitHub projects
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <footer>© 2025 Neha Dharanu. Built with plain HTML and CSS.</footer>
+    </div>
+  </body>
+</html>
